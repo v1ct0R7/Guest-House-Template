@@ -1,0 +1,9 @@
+.git
+.env
+.azure
+node_modules
+**/node_modules
+**/dist
+coverage
+Picture
+test

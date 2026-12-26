@@ -1,0 +1,39 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "frontend",
+      "framework": "vite",
+      "installCommand": "cd .. && npm ci --include=dev",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist",
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
+    },
+    "admin": {
+      "root": "admin",
+      "framework": "vite",
+      "installCommand": "cd .. && npm ci --include=dev",
+      "buildCommand": "npm run build -- --base=/admin/ --outDir=dist/admin",
+      "outputDirectory": "dist",
+      "rewrites": [
+        { "source": "/admin", "destination": "/admin/index.html" },
+        { "source": "/admin/(.*)", "destination": "/admin/index.html" }
+      ]
+    },
+    "databaz": {
+      "root": "databaz",
+      "framework": "express",
+      "entrypoint": "src/server.js",
+      "installCommand": "cd .. && npm ci --include=dev",
+      "buildCommand": "npm run db:migrate"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "databaz" } },
+    { "source": "/admin", "destination": { "service": "admin" } },
+    { "source": "/admin/(.*)", "destination": { "service": "admin" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

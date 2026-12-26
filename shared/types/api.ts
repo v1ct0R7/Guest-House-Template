@@ -1,0 +1,45 @@
+export type PaymentMethod = 'stripe_card' | 'bank_transfer';
+export type Guest = { name: string; email: string; phone?: string };
+export type Room = {
+  id: string;
+  name: string;
+  location: string;
+  description: string;
+  price: number;
+  currency: string;
+  capacity: number;
+  image?: string;
+};
+export type ShopItem = { id: string; name: string; price: number; currency: string; category?: string; size?: string; image?: string | null; active?: boolean };
+export type GuestRate = { guests: number; price: number };
+export type ApiError = { error: string; details?: string[] };
+export type AdminPayment = {
+  id: string;
+  method: string;
+  status: string;
+  amount: number;
+  currency: string;
+  bankStatus?: string;
+  bankReference?: string;
+  Order?: AdminOrder;
+};
+export type AdminOrder = {
+  id: string;
+  reference: string;
+  type: string;
+  status: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone?: string | null;
+  arrivalTime?: string | null;
+  notes?: string | null;
+  roomId?: string;
+  checkIn?: string;
+  checkOut?: string;
+  guests?: number;
+  nights?: number;
+  total: number;
+  currency: string;
+  items?: { name: string; quantity: number; price?: number; lineTotal?: number }[];
+  Payments?: AdminPayment[];
+};
