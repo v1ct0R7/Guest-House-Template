@@ -13,6 +13,7 @@ type SiteSettingsValue = {
 
 const translations = {
   en: {
+    showPassword: 'Show password', hidePassword: 'Hide password', menu: 'Menu', account: 'Your account', address: 'Address',
     stays: 'Our stays', shop: 'Drinks & snacks', explore: 'Explore Albania', contact: 'Contact', signIn: 'Sign in', signOut: 'Sign out',
     bookStay: 'Book your stay', homeWelcome: `A warm welcome in ${site.city}`, heroTitle: 'Find your place in the city.',
     heroDescription: 'A thoughtful stay, a slower morning, and the best of the city just around the corner. Come in — we’ve saved you a seat.',
@@ -37,7 +38,7 @@ const translations = {
     waiting: 'Please wait…', createMyAccount: 'Create my account', googleContinue: 'Continue with Google',
     bookingTitle: 'Your stay starts here.', bookingIntro: 'Choose your dates and number of guests, fill in your details and we’ll contact you to confirm.',
     goodToKnow: 'Good to know', approvalNote: 'Your request is not confirmed until we approve it. No payment is taken online.', checkIn: 'Check in', checkOut: 'Check out', guestCount: 'Number of guests',
-    guestDetails: 'WHO’S COMING', phone: 'Phone number', stayTotal: 'Estimated stay total',
+    guestDetails: 'Who’s coming', phone: 'Phone number', stayTotal: 'Estimated stay total',
     requestBooking: 'Send booking request', sending: 'Sending request…', signInToBook: 'Sign in to send a booking request.',
     orderTitle: 'Choose your items', orderIntro: 'Tell us how many you are taking. We’ll have them ready at the house.',
     quantity: 'Quantity', cashAtHouse: 'Cash at the house', totalDue: 'Total to pay in cash', placeOrder: 'Send order',
@@ -83,7 +84,7 @@ const translations = {
     requestSent: 'Request sent!',
     requestSentText: 'We’ll contact you by phone to confirm.',
     reference: 'Reference',
-    stayDetails: 'DATES & GUESTS',
+    stayDetails: 'Dates & guests',
     cartTotal: 'Total',
     addOne: 'Add',
     removeOne: 'Remove',
@@ -95,6 +96,7 @@ const translations = {
     noPhotoYet: 'A photo of this item is coming soon.'
   },
   sq: {
+    showPassword: 'Shfaq fjalëkalimin', hidePassword: 'Fshih fjalëkalimin', menu: 'Menuja', account: 'Llogaria jote', address: 'Adresa',
     stays: 'Qëndrimi', shop: 'Pije & ushqime', explore: 'Zbulo Shqipërinë', contact: 'Kontakt', signIn: 'Hyr', signOut: 'Dil',
     bookStay: 'Rezervo qëndrimin', homeWelcome: `Mirë se vini në ${site.city}`, heroTitle: 'Gjej vendin tënd në qytet.',
     heroDescription: 'Një qëndrim i këndshëm, mëngjese të qeta dhe më të mirat e qytetit pranë teje. Kemi ruajtur një vend për ty.',
@@ -119,7 +121,7 @@ const translations = {
     waiting: 'Prit pak…', createMyAccount: 'Krijo llogarinë', googleContinue: 'Vazhdo me Google',
     bookingTitle: `Qëndrimi yt në ${site.city} nis këtu.`, bookingIntro: 'Zgjidhni datat dhe numrin e personave, plotësoni të dhënat dhe ne ju kontaktojmë për konfirmim.',
     goodToKnow: 'Informacion i rëndësishëm', approvalNote: 'Qëndrimi nuk konfirmohet derisa ta aprovojmë. Pagesa online nuk merret.', checkIn: 'Regjistrimi', checkOut: 'Çregjistrimi', guestCount: 'Numri i personave',
-    guestDetails: 'TË DHËNAT E VIZITORIT', phone: 'Numri i telefonit', stayTotal: 'Totali i përafërt',
+    guestDetails: 'Të dhënat e vizitorit', phone: 'Numri i telefonit', stayTotal: 'Totali i përafërt',
     requestBooking: 'Dërgo kërkesën', sending: 'Duke dërguar…', signInToBook: 'Hyr në llogari për të dërguar kërkesën.',
     orderTitle: 'Zgjidh produktet', orderIntro: 'Zgjidh sasinë. Do t’i përgatisim në shtëpi.',
     quantity: 'Sasia', cashAtHouse: 'Pagesa me para në dorë në shtëpi', totalDue: 'Totali për t’u paguar cash', placeOrder: 'Dërgo porosinë',
@@ -165,7 +167,7 @@ const translations = {
     requestSent: 'Kërkesa u dërgua!',
     requestSentText: 'Do t’ju kontaktojmë në telefon për ta konfirmuar.',
     reference: 'Referenca',
-    stayDetails: 'DATAT DHE PERSONAT',
+    stayDetails: 'Datat dhe personat',
     cartTotal: 'Totali',
     addOne: 'Shto',
     removeOne: 'Hiq',
@@ -177,6 +179,7 @@ const translations = {
     noPhotoYet: 'Foto e këtij produkti do të shtohet së shpejti.'
   },
   it: {
+    showPassword: 'Mostra password', hidePassword: 'Nascondi password', menu: 'Menu', account: 'Il tuo account', address: 'Indirizzo',
     stays: 'Soggiorno', shop: 'Bevande & snack', explore: 'Scopri l’Albania', contact: 'Contatti', signIn: 'Accedi', signOut: 'Esci',
     bookStay: 'Prenota il soggiorno', homeWelcome: `Un caloroso benvenuto a ${site.city}`, heroTitle: 'Trova il tuo posto in città.',
     heroDescription: 'Un soggiorno curato, mattine lente e il meglio della città a due passi. Abbiamo tenuto un posto per te.',
@@ -201,7 +204,7 @@ const translations = {
     waiting: 'Attendi…', createMyAccount: 'Crea il mio account', googleContinue: 'Continua con Google',
     bookingTitle: `Il tuo soggiorno a ${site.city} inizia qui.`, bookingIntro: 'Scegli le date e il numero di ospiti, inserisci i tuoi dati e ti contatteremo per confermare.',
     goodToKnow: 'Da sapere', approvalNote: 'Il soggiorno non è confermato finché non lo approviamo. Nessun pagamento online.', checkIn: 'Check-in', checkOut: 'Check-out', guestCount: 'Numero di ospiti',
-    guestDetails: 'CHI ARRIVA', phone: 'Numero di telefono', stayTotal: 'Totale soggiorno stimato',
+    guestDetails: 'Chi arriva', phone: 'Numero di telefono', stayTotal: 'Totale soggiorno stimato',
     requestBooking: 'Invia richiesta', sending: 'Invio in corso…', signInToBook: 'Accedi per inviare una richiesta.',
     orderTitle: 'Scegli i prodotti', orderIntro: 'Indica la quantità. Li prepareremo in casa.',
     quantity: 'Quantità', cashAtHouse: 'Pagamento in contanti in casa', totalDue: 'Totale da pagare in contanti', placeOrder: 'Invia ordine',
@@ -247,7 +250,7 @@ const translations = {
     requestSent: 'Richiesta inviata!',
     requestSentText: 'Ti contatteremo per telefono per confermare.',
     reference: 'Riferimento',
-    stayDetails: 'DATE E OSPITI',
+    stayDetails: 'Date e ospiti',
     cartTotal: 'Totale',
     addOne: 'Aggiungi',
     removeOne: 'Rimuovi',
@@ -259,6 +262,7 @@ const translations = {
     noPhotoYet: 'La foto di questo prodotto arriverà presto.'
   },
   de: {
+    showPassword: 'Passwort anzeigen', hidePassword: 'Passwort verbergen', menu: 'Menü', account: 'Dein Konto', address: 'Adresse',
     stays: 'Unterkunft', shop: 'Getränke & Snacks', explore: 'Albanien entdecken', contact: 'Kontakt', signIn: 'Anmelden', signOut: 'Abmelden',
     bookStay: 'Aufenthalt anfragen', homeWelcome: `Herzlich willkommen in ${site.city}`, heroTitle: 'Finde deinen Platz in der Stadt.',
     heroDescription: 'Ein angenehmer Aufenthalt, entspannte Morgen und das Beste der Stadt ganz in der Nähe. Wir haben einen Platz für dich.',
@@ -283,7 +287,7 @@ const translations = {
     waiting: 'Bitte warten…', createMyAccount: 'Konto erstellen', googleContinue: 'Mit Google fortfahren',
     bookingTitle: `Dein Aufenthalt in ${site.city} beginnt hier.`, bookingIntro: 'Wähle Daten und Gästezahl, gib deine Angaben ein und wir melden uns zur Bestätigung.',
     goodToKnow: 'Gut zu wissen', approvalNote: 'Der Aufenthalt ist erst nach unserer Bestätigung gebucht. Es erfolgt keine Online-Zahlung.', checkIn: 'Anreise', checkOut: 'Abreise', guestCount: 'Anzahl der Gäste',
-    guestDetails: 'WER KOMMT', phone: 'Telefonnummer', stayTotal: 'Geschätzter Aufenthaltspreis',
+    guestDetails: 'Wer kommt', phone: 'Telefonnummer', stayTotal: 'Geschätzter Aufenthaltspreis',
     requestBooking: 'Anfrage senden', sending: 'Anfrage wird gesendet…', signInToBook: 'Melde dich an, um eine Anfrage zu senden.',
     orderTitle: 'Produkte auswählen', orderIntro: 'Wähle die Mengen. Wir bereiten alles im Haus vor.',
     quantity: 'Menge', cashAtHouse: 'Barzahlung im Haus', totalDue: 'Bar zu bezahlen', placeOrder: 'Bestellung senden',
@@ -329,7 +333,7 @@ const translations = {
     requestSent: 'Anfrage gesendet!',
     requestSentText: 'Wir melden uns telefonisch zur Bestätigung.',
     reference: 'Referenz',
-    stayDetails: 'DATEN & GÄSTE',
+    stayDetails: 'Daten & Gäste',
     cartTotal: 'Gesamt',
     addOne: 'Hinzufügen',
     removeOne: 'Entfernen',
@@ -341,6 +345,7 @@ const translations = {
     noPhotoYet: 'Ein Foto dieses Produkts folgt in Kürze.'
   },
   es: {
+    showPassword: 'Mostrar contraseña', hidePassword: 'Ocultar contraseña', menu: 'Menú', account: 'Tu cuenta', address: 'Dirección',
     stays: 'Estancia', shop: 'Bebidas y snacks', explore: 'Descubre Albania', contact: 'Contacto', signIn: 'Iniciar sesión', signOut: 'Cerrar sesión',
     bookStay: 'Solicitar estancia', homeWelcome: `Una cálida bienvenida en ${site.city}`, heroTitle: 'Encuentra tu lugar en la ciudad.',
     heroDescription: 'Una estancia acogedora, mañanas tranquilas y lo mejor de la ciudad muy cerca. Hemos guardado un sitio para ti.',
@@ -365,7 +370,7 @@ const translations = {
     waiting: 'Un momento…', createMyAccount: 'Crear mi cuenta', googleContinue: 'Continuar con Google',
     bookingTitle: `Tu estancia en ${site.city} empieza aquí.`, bookingIntro: 'Elige las fechas y el número de personas, completa tus datos y te contactaremos para confirmar.',
     goodToKnow: 'Importante', approvalNote: 'La estancia no se confirma hasta que la aprobemos. No se cobra ningún pago en línea.', checkIn: 'Entrada', checkOut: 'Salida', guestCount: 'Número de huéspedes',
-    guestDetails: 'QUIÉN VIENE', phone: 'Número de teléfono', stayTotal: 'Total estimado de la estancia',
+    guestDetails: 'Quién viene', phone: 'Número de teléfono', stayTotal: 'Total estimado de la estancia',
     requestBooking: 'Enviar solicitud', sending: 'Enviando solicitud…', signInToBook: 'Inicia sesión para enviar una solicitud.',
     orderTitle: 'Elige tus productos', orderIntro: 'Indica la cantidad. Los prepararemos en la casa.',
     quantity: 'Cantidad', cashAtHouse: 'Pago en efectivo en la casa', totalDue: 'Total a pagar en efectivo', placeOrder: 'Enviar pedido',
@@ -411,7 +416,7 @@ const translations = {
     requestSent: '¡Solicitud enviada!',
     requestSentText: 'Te contactaremos por teléfono para confirmar.',
     reference: 'Referencia',
-    stayDetails: 'FECHAS Y PERSONAS',
+    stayDetails: 'Fechas y personas',
     cartTotal: 'Total',
     addOne: 'Añadir',
     removeOne: 'Quitar',

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Guest House">
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6 30 32 8l26 22" stroke="#087f8c" stroke-width="4"/>
-    <path d="M45 19v-8h6v13" stroke="#087f8c" stroke-width="4"/>
-    <path d="M12 26v30h40V26" stroke="#087f8c" stroke-width="4"/>
-    <path d="M26 56V38h12v18" stroke="#f9734b" stroke-width="3.6"/>
+    <path d="M6 30 32 8l26 22" stroke="#1d5fd1" stroke-width="4"/>
+    <path d="M45 19v-8h6v13" stroke="#1d5fd1" stroke-width="4"/>
+    <path d="M12 26v30h40V26" stroke="#1d5fd1" stroke-width="4"/>
+    <path d="M26 56V38h12v18" stroke="#ffb224" stroke-width="3.6"/>
   </g>
 </svg>

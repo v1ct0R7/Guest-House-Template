@@ -1,28 +1,11 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 import { useSiteSettings } from '../contexts/SiteSettingsContext';
 
-export type LightboxImage = { src: string; alt: string; caption?: string; thumb?: string };
-
-/** Shared popup shell: centered card, Esc / click outside closes, focus returns afterwards. */
-export function Popup({ label, onClose, className = '', children }: { label: string; onClose: () => void; className?: string; children: ReactNode }) {
-  const { t } = useSiteSettings();
-  const closeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = previousOverflow; previousFocus?.focus(); };
-  }, [onClose]);
-  return <div className="popup-backdrop" onClick={onClose}>
-    <div className={`popup-card ${className}`} role="dialog" aria-modal="true" aria-label={label} onClick={(event) => event.stopPropagation()}>
-      <button ref={closeRef} className="popup-close" onClick={onClose} aria-label={t('close')}>×</button>
-      {children}
-    </div>
-  </div>;
-}
+export type LightboxImage = { src: string; alt: string; thumb: string };
 
 /** Photo viewer popup with ←/→ browsing and a thumbnail strip. */
 export default function Lightbox({ images, index, onClose, onIndex }: {
@@ -33,40 +16,33 @@ export default function Lightbox({ images, index, onClose, onIndex }: {
 }) {
   const { t } = useSiteSettings();
   const stripRef = useRef<HTMLDivElement>(null);
-  const open = index !== null && images.length > 0;
-  const many = images.length > 1;
+  const image = index === null ? undefined : images[index];
   const go = (step: number) => index !== null && onIndex((index + step + images.length) % images.length);
 
   useEffect(() => {
-    if (!open || !many) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'ArrowRight') go(1);
-      if (event.key === 'ArrowLeft') go(-1);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
-  useEffect(() => {
     const strip = stripRef.current;
-    const active = strip?.querySelector<HTMLElement>('.active');
+    const active = strip?.querySelector<HTMLElement>('[aria-current]');
     if (strip && active) strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
   }, [index]);
 
-  if (!open || index === null) return null;
-  const image = images[index];
-  return <Popup label={image.alt} onClose={onClose} className="lightbox-card">
-    <div className="lightbox-stage">
-      <img src={image.src} alt={image.alt} />
-      {many && <>
-        <button className="lightbox-nav prev" aria-label={t('previous')} onClick={() => go(-1)}>‹</button>
-        <button className="lightbox-nav next" aria-label={t('next')} onClick={() => go(1)}>›</button>
-      </>}
-    </div>
-    <div className="lightbox-caption"><span>{image.caption || image.alt}</span>{many && <small>{index + 1} / {images.length}</small>}</div>
-    {many && images.some((item) => item.thumb) && <div className="lightbox-strip" ref={stripRef}>
-      {images.map((item, position) => <button key={item.src} className={position === index ? 'active' : ''} onClick={() => onIndex(position)} aria-label={`${t('viewPhoto')} ${position + 1}`}>
-        <img src={item.thumb || item.src} alt="" loading="lazy" />
-      </button>)}
-    </div>}
-  </Popup>;
+  return <Dialog open={Boolean(image)} onOpenChange={(open) => !open && onClose()}>
+    {image && index !== null && <DialogContent closeLabel={t('close')} aria-describedby={undefined} className="gap-0 overflow-hidden border-0 bg-ink p-0 text-ink-foreground sm:max-w-5xl"
+      onKeyDown={(event) => { if (event.key === 'ArrowRight') go(1); if (event.key === 'ArrowLeft') go(-1); }}>
+      <div className="relative">
+        <img src={image.src} alt={image.alt} className="h-[min(68dvh,44rem)] w-full object-contain" />
+        <Button variant="secondary" size="icon-lg" className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full" aria-label={t('previous')} onClick={() => go(-1)}><ChevronLeft /></Button>
+        <Button variant="secondary" size="icon-lg" className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full" aria-label={t('next')} onClick={() => go(1)}><ChevronRight /></Button>
+      </div>
+      <div className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+        <DialogTitle className="text-sm leading-normal font-medium">{image.alt}</DialogTitle>
+        <span className="shrink-0 text-ink-muted tabular-nums">{index + 1} / {images.length}</span>
+      </div>
+      <div ref={stripRef} className="relative flex gap-2 overflow-x-auto p-4 pt-1">
+        {images.map((item, position) => <button key={item.src} type="button" aria-current={position === index || undefined} aria-label={`${t('viewPhoto')} ${position + 1}`} onClick={() => onIndex(position)}
+          className={cn('h-14 w-20 shrink-0 overflow-hidden rounded-md opacity-55 transition-opacity outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-highlight', position === index && 'opacity-100 ring-2 ring-highlight')}>
+          <img src={item.thumb} alt="" loading="lazy" className="size-full object-cover" />
+        </button>)}
+      </div>
+    </DialogContent>}
+  </Dialog>;
 }

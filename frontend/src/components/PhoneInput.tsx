@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import { getCountries, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/max';
+import { ChevronDown } from 'lucide-react';
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { useSiteSettings } from '../contexts/SiteSettingsContext';
 
 const POPULAR: CountryCode[] = ['AL', 'XK', 'MK', 'ME', 'IT', 'DE', 'GR', 'GB', 'CH', 'AT', 'FR', 'US'];
@@ -11,7 +13,8 @@ export function parsePhone(value: string, country: CountryCode) {
   return parsed && parsed.isValid() ? parsed : null;
 }
 
-export default function PhoneInput({ country, value, onCountry, onValue, invalid }: {
+export default function PhoneInput({ id, country, value, onCountry, onValue, invalid }: {
+  id?: string;
   country: CountryCode;
   value: string;
   onCountry: (country: CountryCode) => void;
@@ -36,16 +39,17 @@ export default function PhoneInput({ country, value, onCountry, onValue, invalid
     }
   }
 
-  return <span className={invalid ? 'phone-input invalid' : 'phone-input'}>
-    <span className="phone-country" title={t('country')}>
-      <span aria-hidden="true">{flag(country)}<i>▾</i></span>
-      <select aria-label={t('country')} value={country} onChange={(event) => event.target.value && onCountry(event.target.value as CountryCode)}>
+  // The country list is a native select laid over the flag: ~240 entries scroll and search best with the phone's own picker.
+  return <InputGroup className="h-11">
+    <InputGroupAddon className="relative h-full gap-1 rounded-l-md pr-1 text-foreground has-[select:focus-visible]:ring-[3px] has-[select:focus-visible]:ring-ring/50">
+      <span aria-hidden="true" className="text-lg">{flag(country)}</span><ChevronDown aria-hidden="true" className="opacity-60" />
+      <select aria-label={t('country')} title={t('country')} value={country} className="absolute inset-0 w-full cursor-pointer bg-popover text-base text-popover-foreground opacity-0"
+        onChange={(event) => event.target.value && onCountry(event.target.value as CountryCode)}>
         {countries.map(({ code, name }) => <option key={code || 'divider'} value={code} disabled={!code}>{name}</option>)}
       </select>
-    </span>
-    <span className="phone-prefix">+{getCountryCallingCode(country)}</span>
-    <input type="tel" inputMode="tel" autoComplete="tel-national" value={value} maxLength={30}
-      placeholder={country === 'AL' ? '68 123 4567' : ''} aria-invalid={invalid || undefined} aria-label={t('phone')}
-      onChange={(event) => change(event.target.value)} />
-  </span>;
+    </InputGroupAddon>
+    <span className="pl-1 text-sm text-muted-foreground tabular-nums">+{getCountryCallingCode(country)}</span>
+    <InputGroupInput id={id} className="h-full" type="tel" inputMode="tel" autoComplete="tel-national" value={value} maxLength={30} required
+      aria-invalid={invalid || undefined} onChange={(event) => change(event.target.value)} />
+  </InputGroup>;
 }
