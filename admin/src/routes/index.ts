@@ -1,3 +1,3 @@
 export const adminRoutes = {
-  operations: '/admin'
+  operations: '/admin/'
 } as const;
